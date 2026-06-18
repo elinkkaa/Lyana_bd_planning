@@ -1,0 +1,539 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{padding:1.5rem 0}
+.hero{text-align:center;padding:2rem 1.5rem;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:12px;letter-spacing:0.12em;color:var(--color-text-secondary);text-transform:uppercase;margin-bottom:0.5rem}
+.hero-title{font-size:28px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.25rem}
+.hero-subtitle{font-size:14px;color:var(--color-text-secondary)}
+.hero-date{display:inline-block;margin-top:1rem;font-size:13px;font-weight:500;color:#3C3489;background:#EEEDFE;padding:4px 14px;border-radius:var(--border-radius-md)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.nav-btn{font-size:13px;padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:all 0.15s}
+.nav-btn.active{background:#EEEDFE;border-color:#7F77DD;color:#3C3489;font-weight:500}
+.nav-btn:hover:not(.active){background:var(--color-background-secondary)}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.card-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:0.5rem;font-weight:500}
+.card-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.25rem}
+.card-sub{font-size:13px;color:var(--color-text-secondary)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500;margin-bottom:0.5rem}
+.badge-done{background:#EAF3DE;color:#3B6D11}
+.badge-active{background:#EEEDFE;color:#534AB7}
+.badge-pending{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.badge-warn{background:#FAEEDA;color:#854F0B}
+.milestone-row{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.milestone-row:last-child{border-bottom:none}
+.milestone-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.dot-done{background:#EAF3DE;color:#3B6D11}
+.dot-active{background:#EEEDFE;color:#534AB7}
+.dot-pending{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.milestone-content{flex:1}
+.milestone-date{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.checkbox-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.checkbox-row:last-child{border-bottom:none}
+.checkbox-row input{margin-top:2px;cursor:pointer;accent-color:#534AB7}
+.checkbox-label{font-size:14px;color:var(--color-text-primary);flex:1}
+.checkbox-label.done{text-decoration:line-through;color:var(--color-text-secondary)}
+.checkbox-note{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.contact-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;flex-shrink:0}
+.contact-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.contact-row:last-child{border-bottom:none}
+.contact-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.contact-role{font-size:12px;color:var(--color-text-secondary)}
+.contact-phone{font-size:12px;color:#534AB7;margin-top:2px}
+.food-item{padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.food-item:last-child{border-bottom:none}
+.food-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.food-desc{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.decor-pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:20px;margin:3px 3px 3px 0;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:1.5rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.stat-num{font-size:24px;font-weight:500;color:var(--color-text-primary)}
+.stat-lbl{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.progress-bar{height:6px;border-radius:3px;background:var(--color-background-secondary);margin-top:0.75rem;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:#7F77DD;transition:width 0.3s}
+.section-divider{height:0.5px;background:var(--color-border-tertiary);margin:1.5rem 0}
+.add-btn{font-size:13px;padding:6px 14px;border:0.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer;margin-top:1rem;width:100%}
+.add-btn:hover{background:var(--color-background-secondary)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.5rem}
+</style>
+
+<h2 class="sr-only">45th birthday event planner for Nalchik — milestones, tasks, contacts, food and decor</h2>
+
+<div class="app">
+  <div class="hero">
+    <div class="hero-eyebrow">Event Planning Suite</div>
+    <div class="hero-title">45th Birthday Celebration</div>
+    <div class="hero-subtitle">Baya Harahora Restaurant · Nalchik · Art Deco Arabian Nights</div>
+    <div class="hero-date"><i class="ti ti-calendar" aria-hidden="true"></i> &nbsp;~50 guests · Date TBD</div>
+  </div>
+
+  <nav class="nav" role="tablist">
+    <button class="nav-btn active" onclick="show('overview')" aria-selected="true"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Overview</button>
+    <button class="nav-btn" onclick="show('milestones')"><i class="ti ti-flag" aria-hidden="true"></i> Milestones</button>
+    <button class="nav-btn" onclick="show('tasks')"><i class="ti ti-checklist" aria-hidden="true"></i> All tasks</button>
+    <button class="nav-btn" onclick="show('contacts')"><i class="ti ti-users" aria-hidden="true"></i> Contacts</button>
+    <button class="nav-btn" onclick="show('food')"><i class="ti ti-salad" aria-hidden="true"></i> Food</button>
+    <button class="nav-btn" onclick="show('decor')"><i class="ti ti-sparkles" aria-hidden="true"></i> Decor</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <div id="section-overview" class="section active">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num" id="stat-done">0</div><div class="stat-lbl">Tasks done</div></div>
+      <div class="stat"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Total tasks</div></div>
+      <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Guests</div></div>
+      <div class="stat"><div class="stat-num" id="stat-ms">3</div><div class="stat-lbl">Milestones left</div></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Overall progress</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+        <span style="font-size:14px;color:var(--color-text-secondary)">Tasks completed</span>
+        <span style="font-size:14px;font-weight:500" id="pct-label">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Next up</div>
+        <div class="card-title">Lock event date</div>
+        <div class="card-sub">Confirm with Baya Harahora restaurant and send save-the-dates</div>
+        <div style="margin-top:8px"><span class="badge badge-active">In progress</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Theme</div>
+        <div class="card-title">Art Deco Arabian Nights</div>
+        <div class="card-sub">Gold, black & ivory palette · bilingual English / Russian · interactive Jeopardy game</div>
+        <div class="tag-row">
+          <span class="decor-pill">Gold accents</span>
+          <span class="decor-pill">Geometric patterns</span>
+          <span class="decor-pill">Candlelight</span>
+        </div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="sendPrompt('Help me add a task or note to the event plan ↗')"><i class="ti ti-plus" aria-hidden="true"></i> Add note or task via Claude ↗</button>
+  </div>
+
+  <!-- MILESTONES -->
+  <div id="section-milestones" class="section">
+    <div class="section-title">Milestones</div>
+    <div class="card">
+      <div class="milestone-row">
+        <div class="milestone-dot dot-done"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-done">Done</span>
+          <div class="card-title">Concept locked</div>
+          <div class="milestone-date">Theme, venue & guest count confirmed</div>
+        </div>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone-dot dot-active"><i class="ti ti-clock" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-active">Now</span>
+          <div class="card-title">Planning phase</div>
+          <div class="milestone-date">Suppliers, menu, decor, RSVP site · ongoing</div>
+        </div>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone-dot dot-pending"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-pending">Upcoming</span>
+          <div class="card-title">Save-the-dates sent</div>
+          <div class="milestone-date">8 weeks before event · bilingual invitations</div>
+        </div>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone-dot dot-pending"><i class="ti ti-package" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-pending">Upcoming</span>
+          <div class="card-title">All suppliers confirmed</div>
+          <div class="milestone-date">6 weeks before · florist, caterer, entertainment signed</div>
+        </div>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone-dot dot-pending"><i class="ti ti-layout" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-warn">Critical</span>
+          <div class="card-title">Final guest count & seating plan</div>
+          <div class="milestone-date">2 weeks before · RSVP deadline closes</div>
+        </div>
+      </div>
+      <div class="milestone-row">
+        <div class="milestone-dot dot-pending"><i class="ti ti-star" aria-hidden="true"></i></div>
+        <div class="milestone-content">
+          <span class="badge badge-pending">Upcoming</span>
+          <div class="card-title">Event day</div>
+          <div class="milestone-date">Final walkthrough with venue 48 hrs prior</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <div id="section-tasks" class="section">
+    <div class="section-title">All tasks</div>
+
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Venue & logistics</div>
+      <div id="tasks-venue"></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Invitations & RSVP</div>
+      <div id="tasks-invites"></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Food & drink</div>
+      <div id="tasks-food"></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Decor & styling</div>
+      <div id="tasks-decor"></div>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <div class="card-label">Entertainment & programme</div>
+      <div id="tasks-entertainment"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Day-of coordination</div>
+      <div id="tasks-dayof"></div>
+    </div>
+    <button class="add-btn" onclick="sendPrompt('Suggest more detailed tasks for the 45th birthday event in Nalchik ↗')">Ask Claude for more tasks ↗</button>
+  </div>
+
+  <!-- CONTACTS -->
+  <div id="section-contacts" class="section">
+    <div class="section-title">Key contacts</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Venue</div>
+        <div id="contacts-venue"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Catering & bar</div>
+        <div id="contacts-catering"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Entertainment</div>
+        <div id="contacts-entertainment"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Decor & florals</div>
+        <div id="contacts-decor"></div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="sendPrompt('I want to add a new vendor contact to the event plan ↗')"><i class="ti ti-plus" aria-hidden="true"></i> Add contact via Claude ↗</button>
+  </div>
+
+  <!-- FOOD -->
+  <div id="section-food" class="section">
+    <div class="section-title">Food & drink plan</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Welcome reception (1 hr)</div>
+        <div id="food-welcome"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Starter course</div>
+        <div id="food-starters"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Main course</div>
+        <div id="food-mains"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Dessert & cake</div>
+        <div id="food-dessert"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Drinks</div>
+        <div id="food-drinks"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Dietary notes</div>
+        <div id="food-dietary"></div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="sendPrompt('Help me plan a more detailed menu for 50 guests with Caucasian and Art Deco Arabian Nights theme ↗')">Refine menu with Claude ↗</button>
+  </div>
+
+  <!-- DECOR -->
+  <div id="section-decor" class="section">
+    <div class="section-title">Decor & styling</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Colour palette</div>
+        <div style="display:flex;gap:10px;margin:10px 0;align-items:center">
+          <div style="width:32px;height:32px;border-radius:50%;background:#C9A84C;border:0.5px solid var(--color-border-tertiary)" title="Gold"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#1A1A1A;border:0.5px solid var(--color-border-tertiary)" title="Noir"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#F5F0E8;border:0.5px solid var(--color-border-tertiary)" title="Ivory"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#7B3F6E;border:0.5px solid var(--color-border-tertiary)" title="Deep plum"></div>
+          <div style="width:32px;height:32px;border-radius:50%;background:#1B3A5C;border:0.5px solid var(--color-border-tertiary)" title="Midnight blue"></div>
+        </div>
+        <div class="card-sub">Gold · Noir · Ivory · Deep plum · Midnight blue</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Entrance</div>
+        <div id="decor-entrance"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Table styling</div>
+        <div id="decor-tables"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Lighting</div>
+        <div id="decor-lighting"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Floral & botanicals</div>
+        <div id="decor-florals"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Guest experience</div>
+        <div id="decor-experience"></div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="sendPrompt('Give me more detailed Art Deco Arabian Nights decor ideas for a 45th birthday at a Nalchik restaurant ↗')">More decor ideas with Claude ↗</button>
+  </div>
+</div>
+
+<script>
+const tasks = {
+  venue:[
+    {t:"Book date with Baya Harahora",d:"Confirm deposit & contract",done:false},
+    {t:"Arrange parking / transport info",d:"For guests traveling far",done:false},
+    {t:"Venue walkthrough with decorator",d:"Measure space, plan layout",done:false},
+    {t:"Confirm AV setup",d:"Mic, projector for Jeopardy game",done:false},
+    {t:"Arrange cloakroom / coat check",d:"Winter coats consideration",done:false}
+  ],
+  invites:[
+    {t:"Finalize RSVP website",d:"Bilingual EN/RU — in progress",done:true},
+    {t:"Send save-the-dates",d:"8 weeks prior, WhatsApp + email",done:false},
+    {t:"Send formal invitations",d:"6 weeks prior",done:false},
+    {t:"Track RSVPs weekly",d:"Follow up non-responders",done:false},
+    {t:"Compile final guest list",d:"Dietary info & seating notes",done:false}
+  ],
+  food:[
+    {t:"Finalise menu with caterer",d:"Starter, main, dessert selections",done:false},
+    {t:"Arrange welcome drinks & canapés",d:"Champagne & mocktail option",done:false},
+    {t:"Confirm birthday cake design",d:"Multi-tier, Art Deco style",done:false},
+    {t:"Arrange bar package",d:"Spirits, wines, soft drinks",done:false},
+    {t:"Collect dietary requirements",d:"Via RSVP form",done:false}
+  ],
+  decor:[
+    {t:"Source Art Deco geometric centrepieces",d:"Gold, black & crystal",done:false},
+    {t:"Order table linens",d:"Ivory + black tablecloths",done:false},
+    {t:"Arrange florals — dark roses & greenery",d:"Contact florist",done:false},
+    {t:"Candle & candelabra hire",d:"Tall gold candelabras",done:false},
+    {t:"Entrance arch / statement installation",d:"Photo opportunity spot",done:false},
+    {t:"Name cards & menus printed",d:"Bilingual, Art Deco font",done:false}
+  ],
+  entertainment:[
+    {t:"Prepare Jeopardy game questions",d:"Once bio info provided",done:false},
+    {t:"Book live musician / DJ",d:"Background jazz or Arabic fusion",done:false},
+    {t:"Arrange slideshow / photo reel",d:"Guest of honor's life moments",done:false},
+    {t:"Write & rehearse speeches",d:"Coordinate MC and toasts",done:false},
+    {t:"Plan evening programme timeline",d:"Reception → dinner → games → cake",done:false}
+  ],
+  dayof:[
+    {t:"Venue decoration setup (morning)",d:"Arrive 4 hrs before guests",done:false},
+    {t:"Florist delivery & placement",d:"Confirm delivery time",done:false},
+    {t:"Briefing for all suppliers",d:"Venue, caterer, DJ, photographer",done:false},
+    {t:"Welcome guests & coat check",d:"Designate greeter",done:false},
+    {t:"Evening coordinator on standby",d:"Single point of contact",done:false}
+  ]
+};
+
+const contacts = {
+  venue:[
+    {name:"Baya Harahora",role:"Venue manager",phone:"+7 xxx xxx xxxx",initials:"BH",color:"#EEEDFE",tc:"#3C3489"}
+  ],
+  catering:[
+    {name:"Head chef / caterer",role:"Menu & service",phone:"TBC",initials:"HC",color:"#E1F5EE",tc:"#085041"},
+    {name:"Bar coordinator",role:"Drinks & bar setup",phone:"TBC",initials:"BC",color:"#E1F5EE",tc:"#085041"}
+  ],
+  entertainment:[
+    {name:"MC / Host",role:"Evening programme",phone:"TBC",initials:"MC",color:"#FAEEDA",tc:"#633806"},
+    {name:"Musician / DJ",role:"Live music & playlist",phone:"TBC",initials:"DJ",color:"#FAEEDA",tc:"#633806"},
+    {name:"Photographer",role:"Event photography",phone:"TBC",initials:"PH",color:"#FAEEDA",tc:"#633806"}
+  ],
+  decor:[
+    {name:"Decorator / stylist",role:"Decor setup & styling",phone:"TBC",initials:"DS",color:"#FAECE7",tc:"#712B13"},
+    {name:"Florist",role:"Floral arrangements",phone:"TBC",initials:"FL",color:"#FAECE7",tc:"#712B13"}
+  ]
+};
+
+const foods = {
+  welcome:[
+    {name:"Champagne & sparkling welcome",desc:"Prosecco & non-alcoholic option"},
+    {name:"Canapé trio",desc:"Mini lamb kebab · smoked cheese blini · roasted pepper tartlet"}
+  ],
+  starters:[
+    {name:"Cold meze platter",desc:"Hummus, dolma, fresh herbs, lavash — served family-style"},
+    {name:"Pkhali selection",desc:"Georgian walnut-filled vegetable rolls · Art Deco presentation"}
+  ],
+  mains:[
+    {name:"Lamb shashlik",desc:"Caucasian-style slow-marinated, served with rice pilaf"},
+    {name:"Chicken in walnut sauce",desc:"Satsivi, regional speciality"},
+    {name:"Vegetarian option",desc:"Stuffed aubergine with pomegranate, walnuts & herbs"}
+  ],
+  dessert:[
+    {name:"45th birthday cake",desc:"Multi-tier Art Deco style · dark chocolate & rose"},
+    {name:"Pastry selection",desc:"Baklava · honey cake · chocolate truffles"},
+    {name:"Fruit platter",desc:"Seasonal fruit, edible gold details"}
+  ],
+  drinks:[
+    {name:"House wines & spirits",desc:"Red, white, sparkling · local & international"},
+    {name:"Signature cocktail",desc:"Arabian Nights · rose, cardamom, pomegranate"},
+    {name:"Non-alcoholic bar",desc:"Fruit infusions, sparkling water, juices"}
+  ],
+  dietary:[
+    {name:"Collect via RSVP form",desc:"Vegetarian, halal, nut-free, gluten-free — track per guest"},
+    {name:"Label all dishes",desc:"Bilingual allergen cards at buffet / table service"}
+  ]
+};
+
+const decors = {
+  entrance:[
+    "Statement entrance arch: black geometric frame, ivory draping, gold star accents",
+    "Gold welcome signage — bilingual (EN / RU) in Art Deco typeface",
+    "Candle lanterns lining the walkway",
+    "Photo-opportunity mirror with ornate gold frame"
+  ],
+  tables:[
+    "Ivory + black tablecloths, gold charger plates",
+    "Tall gold candelabras as centrepieces",
+    "Geometric black & gold votive holders",
+    "Bilingual menus printed in Art Deco style",
+    "Custom name cards with guest's photo"
+  ],
+  lighting:[
+    "Warm amber uplighting on walls",
+    "Pin-spot lighting on centrepieces",
+    "Festoon or chandelier above dining area",
+    "Candle-lit tables — real or high-quality LED"
+  ],
+  florals:[
+    "Deep burgundy & blush roses",
+    "Trailing greenery & eucalyptus",
+    "Dried pampas grass for height",
+    "Pomegranate accents (Caucasian symbolism)"
+  ],
+  experience:[
+    "Personalised Jeopardy game about the guest of honor",
+    "Photo slideshow / reel during dinner",
+    "Guestbook station with Art Deco styling",
+    "Polaroid photo booth corner",
+    "Party favours: mini honey jars with custom label"
+  ]
+};
+
+function renderCheckbox(container, items, group) {
+  const el = document.getElementById(container);
+  if (!el) return;
+  el.innerHTML = '';
+  items.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'checkbox-row';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = item.done;
+    const lbl = document.createElement('div');
+    lbl.innerHTML = `<div class="checkbox-label${item.done?' done':''}">${item.t}</div><div class="checkbox-note">${item.d}</div>`;
+    cb.onchange = () => {
+      tasks[group][i].done = cb.checked;
+      lbl.querySelector('.checkbox-label').classList.toggle('done', cb.checked);
+      updateStats();
+    };
+    row.appendChild(cb);
+    row.appendChild(lbl);
+    el.appendChild(row);
+  });
+}
+
+function renderContacts(container, items) {
+  const el = document.getElementById(container);
+  if (!el) return;
+  el.innerHTML = '';
+  items.forEach(c => {
+    const row = document.createElement('div');
+    row.className = 'contact-row';
+    row.innerHTML = `<div class="contact-avatar" style="background:${c.color};color:${c.tc}">${c.initials}</div>
+      <div><div class="contact-name">${c.name}</div><div class="contact-role">${c.role}</div><div class="contact-phone">${c.phone}</div></div>`;
+    el.appendChild(row);
+  });
+}
+
+function renderFood(container, items) {
+  const el = document.getElementById(container);
+  if (!el) return;
+  el.innerHTML = '';
+  items.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'food-item';
+    div.innerHTML = `<div class="food-name">${f.name}</div><div class="food-desc">${f.desc}</div>`;
+    el.appendChild(div);
+  });
+}
+
+function renderDecorList(container, items) {
+  const el = document.getElementById(container);
+  if (!el) return;
+  el.innerHTML = '';
+  items.forEach(d => {
+    const div = document.createElement('div');
+    div.className = 'food-item';
+    div.innerHTML = `<div class="food-desc" style="color:var(--color-text-primary)">${d}</div>`;
+    el.appendChild(div);
+  });
+}
+
+function updateStats() {
+  let done = 0, total = 0;
+  Object.values(tasks).forEach(grp => {
+    grp.forEach(t => { total++; if (t.done) done++; });
+  });
+  const pct = total ? Math.round((done/total)*100) : 0;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('pct-label').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+renderCheckbox('tasks-venue', tasks.venue, 'venue');
+renderCheckbox('tasks-invites', tasks.invites, 'invites');
+renderCheckbox('tasks-food', tasks.food, 'food');
+renderCheckbox('tasks-decor', tasks.decor, 'decor');
+renderCheckbox('tasks-entertainment', tasks.entertainment, 'entertainment');
+renderCheckbox('tasks-dayof', tasks.dayof, 'dayof');
+
+renderContacts('contacts-venue', contacts.venue);
+renderContacts('contacts-catering', contacts.catering);
+renderContacts('contacts-entertainment', contacts.entertainment);
+renderContacts('contacts-decor', contacts.decor);
+
+renderFood('food-welcome', foods.welcome);
+renderFood('food-starters', foods.starters);
+renderFood('food-mains', foods.mains);
+renderFood('food-dessert', foods.dessert);
+renderFood('food-drinks', foods.drinks);
+renderFood('food-dietary', foods.dietary);
+
+renderDecorList('decor-entrance', decors.entrance);
+renderDecorList('decor-tables', decors.tables);
+renderDecorList('decor-lighting', decors.lighting);
+renderDecorList('decor-florals', decors.florals);
+renderDecorList('decor-experience', decors.experience);
+
+updateStats();
+</script>
